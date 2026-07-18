@@ -1,0 +1,18 @@
+# Web & Orchestration
+streamlit
+openai
+requests
+
+# Backend & API
+fastapi
+uvicorn
+
+# Data Science & Machine Learning
+pandas
+numpy
+scikit-learn
+xgboost
+joblib
+
+# Utilities
+python-dotenv

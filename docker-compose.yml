@@ -1,0 +1,34 @@
+version: '3.8'
+
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      # Mapeamos a una carpeta absoluta para evitar rutas relativas confusas
+      - /tmp/ollama_data:/root/.ollama
+
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    restart: always
+    depends_on:
+      - ollama
+
+  web:
+    image: python:3.11-slim
+    working_dir: /app
+    volumes:
+      - .:/app
+    ports:
+      - "8501:8501"
+    environment:
+      - OLLAMA_BASE_URL=http://ollama:11434/v1
+    command: >
+      bash -c "pip install -r requirements.txt && streamlit run src/agent.py"
+    depends_on:
+      - ollama
+      - api
